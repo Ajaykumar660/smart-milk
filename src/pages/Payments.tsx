@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Plus, IndianRupee, Trash2, Filter } from 'lucide-react'
+import { Plus, IndianRupee, Trash2 } from 'lucide-react'
 import { paymentService } from '../services/paymentService'
 import { customerService } from '../services/customerService'
 import { reportService } from '../services/reportService'

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bot, Send, Trash2, Settings, Info, Mic } from 'lucide-react'
+import { Bot, Send, Trash2, Settings, Info } from 'lucide-react'
 import { aiService } from '../services/aiService'
 import { generateId } from '../utils/calculations'
 import type { AIMessage } from '../types'
@@ -10,7 +10,7 @@ function Message({ msg }: { msg: AIMessage }) {
   // Simple markdown-like rendering
   const formatted = msg.content
     .split('\n')
-    .map((line, i) => {
+    .map(line => {
       let el = line
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.+?)\*/g, '<em>$1</em>')

@@ -100,7 +100,7 @@ export class IndexedDbAdapter implements DatabaseAdapter {
     const indexName = INDEX_MAP[storeName]?.[field]
     // IndexedDB keys cannot be booleans; fallback to filtering getAll
     if (indexName && typeof value !== 'boolean') {
-      return db.getAllFromIndex(storeName as any, indexName as any, value as any) as Promise<T[]>
+      return db.getAllFromIndex(storeName as any, indexName as never, value as never) as Promise<T[]>
     }
     const all = await this.getAll<T>(storeName)
     return all.filter((item: any) => item[field] === value)
@@ -128,7 +128,7 @@ export class IndexedDbAdapter implements DatabaseAdapter {
         const tx = db.transaction(storeName as any, 'readwrite')
         await tx.store.clear()
         for (const record of records) {
-          await tx.store.put(record)
+          await tx.store.put(record as never)
         }
         await tx.done
       }
