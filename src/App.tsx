@@ -9,6 +9,7 @@ import DatabaseView from './pages/DatabaseView'
 import ExcelExport from './pages/ExcelExport'
 import Reports from './pages/Reports'
 import AIAssistant from './pages/AIAssistant'
+import CloudSync from './pages/CloudSync'
 import Settings from './pages/Settings'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="export" element={<ExcelExport />} />
           <Route path="reports" element={<Reports />} />
           <Route path="ai" element={<AIAssistant />} />
+          <Route path="cloud" element={<CloudSync />} />
           <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>
