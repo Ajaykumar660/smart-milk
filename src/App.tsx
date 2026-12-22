@@ -14,7 +14,7 @@ import Settings from './pages/Settings'
 
 export default function App() {
   return (
-    <HashRouter>
+    <HashRouter basename="/smart-milk/">
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
